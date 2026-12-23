@@ -10,16 +10,16 @@ export function ServicePreviewCard({ service }: ServicePreviewCardProps) {
     <div className="relative lg:col-span-7">
       <div className="overflow-hidden rounded-2xl border border-[#132227]/10 bg-[#132227] shadow-lg">
         {/* Browser Chrome Header */}
-        <div className="flex items-center justify-between border-b border-white/10 bg-[#0F1C20] px-4 py-2.5">
-          <div className="flex items-center gap-1.5" aria-hidden="true">
+        <div className="flex items-center justify-between gap-2.5 border-b border-white/10 bg-[#0F1C20] px-3.5 py-2.5 sm:px-4">
+          <div className="flex shrink-0 items-center gap-1.5" aria-hidden="true">
             <span className="size-2.5 rounded-full bg-[#FF5F57]" />
             <span className="size-2.5 rounded-full bg-[#FEBC2E]" />
             <span className="size-2.5 rounded-full bg-[#28C840]" />
           </div>
-          <span className="rounded-full bg-[#00A859]/20 px-3 py-0.5 text-[11px] font-bold text-[#5EF0A5]">
-            HexaDev • {service.tabLabel}
+          <span className="min-w-0 truncate rounded-full bg-[#00A859]/20 px-2.5 py-0.5 text-[11px] font-bold text-[#5EF0A5] sm:px-3">
+            HexaDev &bull; {service.tabLabel}
           </span>
-          <span className="text-[11px] font-semibold text-[#8EA2A8]">
+          <span className="hidden shrink-0 text-[11px] font-semibold text-[#8EA2A8] sm:inline">
             Showcase
           </span>
         </div>
@@ -30,7 +30,7 @@ export function ServicePreviewCard({ service }: ServicePreviewCardProps) {
             src={service.imageSrc}
             alt={service.imageAlt}
             fill
-            loading="lazy"
+            loading="eager"
             sizes="(max-width: 1024px) 100vw, 56vw"
             className="object-cover"
           />
