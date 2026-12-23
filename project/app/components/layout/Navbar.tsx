@@ -9,7 +9,7 @@ import {
 
 const LEFT_LINKS = [
   { label: "Services", href: "#service" },
-  { label: "Tech Stack", href: "#ecosystem" },
+  { label: "Tech Stack", href: "#tech-stack" },
   { label: "About Us", href: "#architecture" },
 ] as const;
 
