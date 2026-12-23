@@ -19,23 +19,23 @@ export interface ServiceItem {
 export const SERVICES: readonly ServiceItem[] = [
   {
     id: "web-development",
-    tabLabel: "Websites & Stores",
-    eyebrow: "CUSTOM WEBSITES & ONLINE STORES",
+    tabLabel: "Websites",
+    eyebrow: "CUSTOM WEBSITE DESIGN & DEVELOPMENT",
     headline: "A modern website built to turn visitors into customers.",
     summary:
-      "We design and build fast, trustworthy websites and online shops that look great on every phone, tablet, and computer—making it easy for customers to find you on Google and buy from you.",
+      "We design and build beautifully crafted websites that reflect your brand, build trust, and feel effortless to explore. Every detail is thoughtfully designed to create a seamless experience across phones, tablets, and computers.",
     deliverables: [
-      "Custom Business Website or Online Store",
-      "Easy-to-Update Pages, Products & Blogs",
-      "Built to Rank Higher on Google Search",
-      "Safe Online Payments & Customer Inquiry Forms",
+      "Highly Customizable to Match Your Brand",
+      "Designed for Higher Google Search Visibility",
+      "Optimized for AI-Powered Search & Recommendations",
+      "Beautiful, Seamless Experience on Every Device",
     ],
     primaryCta: "Start Your Website",
     imageSrc: "/images/service-web.jpg",
     imageAlt: "Modern business website and online storefront displayed on a laptop",
     floatingMetrics: [
-      { label: "Google Speed Score", value: "99 / 100" },
-      { label: "Launch Timeline", value: "2–4 Weeks" },
+      { label: "Custom Design", value: "100% Unique" },
+      { label: "Team onboarding", value: "Within 48 Hrs" },
     ],
   },
   {
