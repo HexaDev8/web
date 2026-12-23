@@ -1,36 +1,108 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# HexaDev Website — Architecture & Component Guide
 
-## Getting Started
+> **Living Document:** Keep this `README.md` updated whenever new sections, components, data files, or assets are added to the website.
 
-First, run the development server:
+This is the official **HexaDev** company website built with **Next.js 16 (App Router)**, **React 19**, **TypeScript**, and **Tailwind CSS v4**.  
+The codebase is organized around **modular component architecture**—separating page sections, reusable UI subcomponents, icons, and content data so any developer can quickly understand how everything connects and update content without touching layout logic.
+
+---
+
+## Quick Start
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) (or the port shown in your terminal) to view the site.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Typography & Styling
 
-## Learn More
+- **Fonts** (`app/layout.tsx` & `app/globals.css`):
+  - **UI & Headings:** `Plus Jakarta Sans` (`--font-plus-jakarta`)
+  - **Monospace / Code Labels:** `JetBrains Mono` (`--font-jetbrains-mono`)
+- **Theme & Animations** (`app/globals.css`):
+  - `.sf-hero-gradient`: Soft white-to-mint vertical gradient used on the Service section.
+  - `@keyframes hexadev-spin-slow`: Continuous slow rotation for the hero sunburst doodle.
+  - `@keyframes sf-panel-fade`, `sf-tab-fill`, `sf-float`: Smooth tab transitions, auto-tour progress bar, and floating KPI badge animations (all wrapped in `prefers-reduced-motion: no-preference`).
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Folder Structure & Why It Is Organized This Way
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```text
+project/
+├── app/
+│   ├── globals.css           # Tailwind v4 theme tokens, gradients, and keyframe animations
+│   ├── layout.tsx            # Root HTML layout, Google Fonts setup, and page metadata
+│   └── page.tsx              # Main landing page assembling top-level sections
+├── components/
+│   ├── icons/
+│   │   └── HeroIcons.tsx     # BrandLogo SVG + decorative/UI icons for Navbar & Hero
+│   ├── layout/
+│   │   └── Navbar.tsx        # Floating pill navbar + responsive mobile drawer
+│   ├── sections/
+│   │   ├── HeroSection.tsx   # Top hero banner (viewport-responsive height & 3-col layout)
+│   │   └── services/
+│   │       └── ServiceSection.tsx  # Interactive Services showcase section (#service)
+│   └── components/
+│       └── services/
+│           ├── ServiceTabs.tsx         # Interactive service tab bar + progress bar
+│           ├── ServicePreviewCard.tsx  # Browser-chrome preview window + floating KPI badges
+│           └── ServiceDetailsPanel.tsx # Plain-English headline, deliverables & CTAs
+├── data/
+│   └── services.ts           # Non-technical copy, deliverables, and image paths for all 5 services
+└── public/
+    └── images/               # Unique, non-reused images for Hero and each Service tab
+```
 
-## Deploy on Vercel
+### Why This Separation?
+1. **`sections/` vs `components/`**: Page-level sections (`HeroSection`, `ServiceSection`) live in `components/sections/` and manage layout and state, while their smaller UI building blocks live in `components/components/<feature>/`.
+2. **`data/` separation**: Marketing copy and service items live in `data/services.ts` so copywriters or developers can edit text or add a new service without digging through JSX.
+3. **Pure non-technical copy**: All user-facing text in `data/services.ts` and `ServiceSection.tsx` is written in plain, everyday business language so non-technical clients immediately understand the value.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## How Components Connect
+
+```text
+app/page.tsx
+ ├── HeroSection (components/sections/HeroSection.tsx)
+ │    ├── Navbar (components/layout/Navbar.tsx)
+ │    │    └── BrandLogo, MenuHamburgerIcon, CloseIcon (components/icons/HeroIcons.tsx)
+ │    └── SunburstDoodleIcon, SparkRaysDoodleIcon, CurlyLoopArrowIcon, StarIcon (HeroIcons.tsx)
+ │
+ └── ServiceSection (components/sections/services/ServiceSection.tsx)  [#service]
+      ├── data/services.ts (SERVICES array)
+      ├── ServiceTabs (components/components/services/ServiceTabs.tsx)
+      ├── ServicePreviewCard (components/components/services/ServicePreviewCard.tsx)
+      └── ServiceDetailsPanel (components/components/services/ServiceDetailsPanel.tsx)
+```
+
+---
+
+## Component & File Reference
+
+### 1. Page & Layout
+- **`app/page.tsx`**: Composes the landing page (`<HeroSection />` followed by `<ServiceSection />`).
+- **`app/layout.tsx`**: Loads `Plus Jakarta Sans` and `JetBrains Mono`, applies font CSS variables to `<html>`, and defines SEO metadata.
+- **`app/globals.css`**: Configures Tailwind v4 `@theme inline` font tokens, `.sf-hero-gradient`, and motion-safe CSS animations.
+
+### 2. Navigation & Hero
+- **`components/layout/Navbar.tsx`**: Client component rendering the floating `#0F1B1F` pill navbar. Features centered `BrandLogo` on desktop, left-aligned logo + green circular hamburger toggle on mobile, `Escape` key & click-outside dismissal, and a floating mobile drawer with no layout shift.
+- **`components/sections/HeroSection.tsx`**: Viewport-height responsive hero (`100svh`-aware) with the `#132227` outer frame, rounded-bottom white container, fluid `clamp()` headline, concentric circular portrait backdrop (`/images/hero-developer.jpg`), floating glassmorphic dual-pill CTA bar, left description + `"Innovate Your Brand"` CTA, and right 5-star `"24×7 Care"` badge.
+- **`components/icons/HeroIcons.tsx`**: Centralizes `BrandLogo` (`HEXA <DEV>` SVG) and inline SVG doodles/icons (`MenuHamburgerIcon`, `CloseIcon`, `StarIcon`, `SunburstDoodleIcon`, `SparkRaysDoodleIcon`, `CurlyLoopArrowIcon`).
+
+### 3. Service Section (`#service`)
+- **`components/sections/services/ServiceSection.tsx`**: Client component managing the active service index, `5.6s` auto-cycling timer, hover-to-pause behavior, manual Pause/Resume toggle, and `prefers-reduced-motion` check.
+- **`components/components/services/ServiceTabs.tsx`**: Horizontally scrollable tab bar with active state styling and an animated bottom progress bar (`sf-tab-progress`).
+- **`components/components/services/ServicePreviewCard.tsx`**: Renders the macOS-style dark browser chrome header, the active service's unique 16:10 image, and two floating KPI badges (stacked as a 2-column grid on mobile, floating on `sm+`).
+- **`components/components/services/ServiceDetailsPanel.tsx`**: Displays the eyebrow label, plain-English headline, summary paragraph, checkmark deliverables list, and primary/secondary action buttons.
+- **`data/services.ts`**: Strongly typed (`ServiceItem`) array of the 5 services (*Websites & Stores*, *Mobile Apps*, *Windows Software*, *Graphic & Brand Design*, *Video & Motion*), each mapped to its own unique image in `public/images/`:
+  - `/images/service-web.jpg`
+  - `/images/service-mobile.jpg`
+  - `/images/service-windows.jpg`
+  - `/images/service-design.jpg`
+  - `/images/service-video.jpg`
