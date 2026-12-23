@@ -1,10 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { SERVICES } from "@/data/services";
-import { ServiceTabs } from "@/components/components/services/ServiceTabs";
-import { ServicePreviewCard } from "@/components/components/services/ServicePreviewCard";
-import { ServiceDetailsPanel } from "@/components/components/services/ServiceDetailsPanel";
+import { SERVICES } from "@/app/data/services";
+import { ServiceTabs } from "@/app/components/components/services/ServiceTabs";
+import { ServicePreviewCard } from "@/app/components/components/services/ServicePreviewCard";
+import { ServiceDetailsPanel } from "@/app/components/components/services/ServiceDetailsPanel";
 
 export function ServiceSection() {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -45,8 +45,7 @@ export function ServiceSection() {
                 id="service-heading"
                 className="mt-1 text-xl font-extrabold tracking-tight text-[#132227] sm:text-2xl"
               >
-                See what&apos;s possible when websites, software, design, and
-                video work together
+                See what&apos;s possible when websites, software and designs come together
               </h2>
             </div>
 

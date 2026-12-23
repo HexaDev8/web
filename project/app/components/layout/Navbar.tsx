@@ -5,7 +5,7 @@ import {
   BrandLogo,
   CloseIcon,
   MenuHamburgerIcon,
-} from "@/components/icons/HeroIcons";
+} from "@/app/components/icons/HeroIcons";
 
 const LEFT_LINKS = [
   { label: "Services", href: "#service" },

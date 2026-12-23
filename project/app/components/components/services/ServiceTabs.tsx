@@ -1,4 +1,4 @@
-import type { ServiceItem } from "@/data/services";
+import type { ServiceItem } from "@/app/data/services";
 
 interface ServiceTabsProps {
   services: readonly ServiceItem[];
@@ -28,11 +28,10 @@ export function ServiceTabs({
             role="tab"
             aria-selected={isSelected}
             onClick={() => onSelect(idx)}
-            className={`relative flex min-h-11 shrink-0 cursor-pointer items-center gap-2 overflow-hidden rounded-xl border px-4 py-2.5 text-sm font-bold transition-all ${
-              isSelected
+            className={`relative flex min-h-11 shrink-0 cursor-pointer items-center gap-2 overflow-hidden rounded-xl border px-4 py-2.5 text-sm font-bold transition-all ${isSelected
                 ? "border-[#00A859] bg-[#132227] text-white shadow-md"
                 : "border-[#132227]/10 bg-white text-[#35474D] hover:border-[#00A859]/45 hover:bg-[#F3FBF7]"
-            }`}
+              }`}
           >
             <span>{service.tabLabel}</span>
             {isSelected && !isPaused && (

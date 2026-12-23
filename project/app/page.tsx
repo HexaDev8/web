@@ -1,5 +1,5 @@
-import { HeroSection } from "@/components/sections/HeroSection";
-import { ServiceSection } from "@/components/sections/services/ServiceSection";
+import { HeroSection } from "@/app/components/sections/HeroSection";
+import { ServiceSection } from "@/app/components/sections/services/ServiceSection";
 
 export default function Home() {
   return (

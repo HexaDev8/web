@@ -1,11 +1,11 @@
 import Image from "next/image";
-import { Navbar } from "@/components/layout/Navbar";
+import { Navbar } from "@/app/components/layout/Navbar";
 import {
   CurlyLoopArrowIcon,
   SparkRaysDoodleIcon,
   StarIcon,
   SunburstDoodleIcon,
-} from "@/components/icons/HeroIcons";
+} from "@/app/components/icons/HeroIcons";
 
 const HERO_IMAGE_SRC = "/images/hero-developer.jpg";
 

@@ -1,5 +1,5 @@
 import Image from "next/image";
-import type { ServiceItem } from "@/data/services";
+import type { ServiceItem } from "@/app/data/services";
 
 interface ServicePreviewCardProps {
   service: ServiceItem;

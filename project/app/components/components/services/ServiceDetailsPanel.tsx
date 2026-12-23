@@ -1,4 +1,4 @@
-import type { ServiceItem } from "@/data/services";
+import type { ServiceItem } from "@/app/data/services";
 
 interface ServiceDetailsPanelProps {
   service: ServiceItem;

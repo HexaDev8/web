@@ -53,7 +53,7 @@ project/
 │           ├── ServicePreviewCard.tsx  # Browser-chrome preview window + floating KPI badges
 │           └── ServiceDetailsPanel.tsx # Plain-English headline, deliverables & CTAs
 ├── data/
-│   └── services.ts           # Non-technical copy, deliverables, and image paths for all 5 services
+│   └── services.ts           # Non-technical copy, deliverables, and image paths for all 4 services
 └── public/
     └── images/               # Unique, non-reused images for Hero and each Service tab
 ```
@@ -100,9 +100,8 @@ app/page.tsx
 - **`components/components/services/ServiceTabs.tsx`**: Horizontally scrollable tab bar with active state styling and an animated bottom progress bar (`sf-tab-progress`).
 - **`components/components/services/ServicePreviewCard.tsx`**: Renders the macOS-style dark browser chrome header, the active service's unique 16:10 image, and two floating KPI badges (stacked as a 2-column grid on mobile, floating on `sm+`).
 - **`components/components/services/ServiceDetailsPanel.tsx`**: Displays the eyebrow label, plain-English headline, summary paragraph, checkmark deliverables list, and primary/secondary action buttons.
-- **`data/services.ts`**: Strongly typed (`ServiceItem`) array of the 5 services (*Websites & Stores*, *Mobile Apps*, *Windows Software*, *Graphic & Brand Design*, *Video & Motion*), each mapped to its own unique image in `public/images/`:
+- **`data/services.ts`**: Strongly typed (`ServiceItem`) array of the 4 services (*Websites & Stores*, *Mobile Apps*, *Windows Software*, *Graphic & Brand Design*), each mapped to its own unique image in `public/images/`:
   - `/images/service-web.jpg`
   - `/images/service-mobile.jpg`
   - `/images/service-windows.jpg`
   - `/images/service-design.jpg`
-  - `/images/service-video.jpg`
