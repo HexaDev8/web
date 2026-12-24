@@ -8,7 +8,8 @@ import {
   SunburstDoodleIcon,
 } from "@/app/components/icons/HeroIcons";
 
-const HERO_IMAGE_SRC = "/images/hero-developer.jpg";
+const HERO_IMAGE_SRC =
+  "https://lpgw3uokfbbcdjaa.public.blob.vercel-storage.com/images/hero-developer.jpg";
 
 /** Stagger delay helper for the CSS load-entrance animations */
 const enterDelay = (ms: number) =>

@@ -18,7 +18,8 @@ export const CUSTOMER_STORIES: readonly CustomerStory[] = [
   {
     id: "sun-ai-lanka",
     company: "Sun-Ai Lanka",
-    logoSrc: "/images/customers/sunailanka-logo.png",
+    logoSrc:
+      "https://lpgw3uokfbbcdjaa.public.blob.vercel-storage.com/images/customers/sunailanka-logo.png",
     websiteUrl: "https://sunailanka.com",
     websiteLabel: "sunailanka.com",
     industry: "AI Solutions & Digital Innovation",
@@ -36,7 +37,8 @@ export const CUSTOMER_STORIES: readonly CustomerStory[] = [
   {
     id: "ontime-pvt-ltd",
     company: "OnTime Pvt Ltd",
-    logoSrc: "/images/customers/ontime-logo.png",
+    logoSrc:
+      "https://lpgw3uokfbbcdjaa.public.blob.vercel-storage.com/images/customers/ontime-logo.png",
     websiteUrl: "https://www.ontimemaintenance.uk",
     websiteLabel: "ontimemaintenance.uk",
     industry: "UK Property & Facility Maintenance",

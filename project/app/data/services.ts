@@ -31,7 +31,8 @@ export const SERVICES: readonly ServiceItem[] = [
       "Beautiful, Seamless Experience on Every Device",
     ],
     primaryCta: "Start Your Website",
-    imageSrc: "/images/service-web.jpg",
+    imageSrc:
+      "https://lpgw3uokfbbcdjaa.public.blob.vercel-storage.com/images/service-web.jpg",
     imageAlt: "Modern business website and online storefront displayed on a laptop",
     floatingMetrics: [
       { label: "Custom Design", value: "100% Unique" },
@@ -52,7 +53,8 @@ export const SERVICES: readonly ServiceItem[] = [
       "Smooth and Fast Performance",
     ],
     primaryCta: "Plan Your Mobile App",
-    imageSrc: "/images/service-mobile.jpg",
+    imageSrc:
+      "https://lpgw3uokfbbcdjaa.public.blob.vercel-storage.com/images/service-mobile.jpg",
     imageAlt: "Person holding a smartphone showing a clean mobile application",
     floatingMetrics: [
       { label: "Device Support", value: "iOS & Android" },
@@ -73,7 +75,8 @@ export const SERVICES: readonly ServiceItem[] = [
       "Offline Access When Needed",
     ],
     primaryCta: "Get Desktop Software",
-    imageSrc: "/images/service-windows.jpg",
+    imageSrc:
+      "https://lpgw3uokfbbcdjaa.public.blob.vercel-storage.com/images/service-windows.jpg",
     imageAlt: "Modern reception desk running Windows billing and inventory software",
     floatingMetrics: [
       { label: "TASK AUTOMATION", value: "Less Effort" },
@@ -94,7 +97,8 @@ export const SERVICES: readonly ServiceItem[] = [
       "Ready-to-Post Social Media Design Kits",
     ],
     primaryCta: "Upgrade Your Brand",
-    imageSrc: "/images/service-design.jpg",
+    imageSrc:
+      "https://lpgw3uokfbbcdjaa.public.blob.vercel-storage.com/images/service-design.jpg",
     imageAlt: "Creative studio desk with brand logo concepts, color swatches, and flyers",
     floatingMetrics: [
       { label: "First Concepts", value: "48–72 Hrs" },

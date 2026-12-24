@@ -36,7 +36,8 @@ export const OVERVIEW_CHAPTERS: readonly OverviewChapter[] = [
     statCaption: "Built so your business never misses a customer inquiry or sale.",
     ctaLabel: "Grow your business with us",
     ctaHref: "#contact",
-    imageSrc: "/images/service-web.jpg",
+    imageSrc:
+      "https://lpgw3uokfbbcdjaa.public.blob.vercel-storage.com/images/service-web.jpg",
     imageAlt: "Modern business website and growth dashboard",
     subCards: [
       {
@@ -83,7 +84,8 @@ export const OVERVIEW_CHAPTERS: readonly OverviewChapter[] = [
       "Helping retail stores, clinics, logistics, and growing brands scale faster.",
     ctaLabel: "See how we connect it all",
     ctaHref: "#contact",
-    imageSrc: "/images/service-mobile.jpg",
+    imageSrc:
+      "https://lpgw3uokfbbcdjaa.public.blob.vercel-storage.com/images/service-mobile.jpg",
     imageAlt: "Connected mobile app and business software experience",
     subCards: [
       {
@@ -130,7 +132,8 @@ export const OVERVIEW_CHAPTERS: readonly OverviewChapter[] = [
       "No confusing ticket queues — talk straight to the people who built your product.",
     ctaLabel: "Talk to our team today",
     ctaHref: "#contact",
-    imageSrc: "/images/service-design.jpg",
+    imageSrc:
+      "https://lpgw3uokfbbcdjaa.public.blob.vercel-storage.com/images/service-design.jpg",
     imageAlt: "Creative brand design and 24x7 customer support",
     subCards: [
       {

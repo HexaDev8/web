@@ -419,7 +419,7 @@ export function ContactUsSection() {
               <div className="lg:col-span-5">
                 <div className="relative mx-auto aspect-[3/4] max-w-sm overflow-hidden rounded-2xl border border-white/12 bg-[#0F1C20]">
                   <Image
-                    src="/images/hero-developer.jpg"
+                    src="https://lpgw3uokfbbcdjaa.public.blob.vercel-storage.com/images/hero-developer.jpg"
                     alt="HexaDev Solutions architect ready to collaborate on your software build"
                     fill
                     loading="lazy"
