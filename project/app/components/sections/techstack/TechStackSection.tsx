@@ -1,84 +1,128 @@
 "use client";
 
-import { useEffect, useRef, useState, type PointerEvent } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type PointerEvent,
+  type WheelEvent,
+} from "react";
 import { TECH_STACK_TILES } from "@/app/data/techstack";
 import { TechStackCard } from "@/app/components/components/techstack/TechStackCard";
 import { ScrollReveal } from "@/app/components/components/motion/ScrollReveal";
+
+function wrapOffset(value: number, loopWidth: number): number {
+  if (loopWidth <= 0) return 0;
+  return ((value % loopWidth) + loopWidth) % loopWidth;
+}
 
 export function TechStackSection() {
   const [paused, setPaused] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
 
-  const scrollerRef = useRef<HTMLDivElement>(null);
-  const dragStartX = useRef(0);
-  const dragStartScrollLeft = useRef(0);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const firstHalfRef = useRef<HTMLDivElement>(null);
+  const offsetRef = useRef(0);
+  const loopWidthRef = useRef(0);
+  const pausedRef = useRef(false);
+  const draggingRef = useRef(false);
+  const dragStartXRef = useRef(0);
+  const dragStartOffsetRef = useRef(0);
 
-  const loopTiles = [...TECH_STACK_TILES, ...TECH_STACK_TILES];
-
-  // Smooth automatic marquee via float accumulator (prevents browser integer scrollLeft truncation)
   useEffect(() => {
-    if (paused || isDragging) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    pausedRef.current = paused;
+  }, [paused]);
 
-    const el = scrollerRef.current;
-    if (!el) return;
+  useEffect(() => {
+    const firstHalf = firstHalfRef.current;
+    const track = trackRef.current;
+    if (!firstHalf || !track) return;
+
+    const applyTransform = () => {
+      const wrapped = wrapOffset(offsetRef.current, loopWidthRef.current);
+      offsetRef.current = wrapped;
+      track.style.transform = `translate3d(-${wrapped}px, 0, 0)`;
+    };
+
+    const measure = () => {
+      loopWidthRef.current = firstHalf.getBoundingClientRect().width;
+      applyTransform();
+    };
+
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(firstHalf);
+
+    const prefersReduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
 
     let rafId = 0;
-    let pos = el.scrollLeft;
     let lastTime = performance.now();
 
     const step = (now: number) => {
       const dt = Math.min(50, now - lastTime);
       lastTime = now;
 
-      const halfWidth = el.scrollWidth / 2;
-      if (halfWidth > 0) {
-        pos += (dt / 16.67) * 0.85;
-        if (pos >= halfWidth) {
-          pos -= halfWidth;
+      if (!prefersReduced && !pausedRef.current && !draggingRef.current) {
+        const w = loopWidthRef.current;
+        if (w > 0) {
+          offsetRef.current = wrapOffset(
+            offsetRef.current + (dt / 16.67) * 0.85,
+            w
+          );
+          track.style.transform = `translate3d(-${offsetRef.current}px, 0, 0)`;
         }
-        el.scrollLeft = pos;
       }
+
       rafId = window.requestAnimationFrame(step);
     };
 
     rafId = window.requestAnimationFrame(step);
-    return () => window.cancelAnimationFrame(rafId);
-  }, [paused, isDragging]);
+
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      ro.disconnect();
+    };
+  }, []);
+
+  const applyCurrentOffset = () => {
+    const track = trackRef.current;
+    if (!track) return;
+    offsetRef.current = wrapOffset(offsetRef.current, loopWidthRef.current);
+    track.style.transform = `translate3d(-${offsetRef.current}px, 0, 0)`;
+  };
 
   const handlePointerDown = (e: PointerEvent<HTMLDivElement>) => {
-    const el = scrollerRef.current;
-    if (!el) return;
+    if (e.button !== 0 && e.pointerType === "mouse") return;
+    draggingRef.current = true;
     setIsDragging(true);
-    dragStartX.current = e.clientX;
-    dragStartScrollLeft.current = el.scrollLeft;
-    el.setPointerCapture(e.pointerId);
+    dragStartXRef.current = e.clientX;
+    dragStartOffsetRef.current = offsetRef.current;
+    e.currentTarget.setPointerCapture(e.pointerId);
   };
 
   const handlePointerMove = (e: PointerEvent<HTMLDivElement>) => {
-    if (!isDragging) return;
-    const el = scrollerRef.current;
-    if (!el) return;
-    const halfWidth = el.scrollWidth / 2;
-    const delta = e.clientX - dragStartX.current;
-    let nextScroll = dragStartScrollLeft.current - delta;
-
-    // Wrap seamlessly at both ends so dragging left or right never hits a wall
-    if (halfWidth > 0) {
-      if (nextScroll <= 0) {
-        nextScroll += halfWidth;
-        dragStartScrollLeft.current += halfWidth;
-      } else if (nextScroll >= halfWidth) {
-        nextScroll -= halfWidth;
-        dragStartScrollLeft.current -= halfWidth;
-      }
-    }
-
-    el.scrollLeft = nextScroll;
+    if (!draggingRef.current) return;
+    const delta = e.clientX - dragStartXRef.current;
+    offsetRef.current = dragStartOffsetRef.current - delta;
+    applyCurrentOffset();
   };
 
-  const handlePointerEnd = () => {
+  const handlePointerEnd = (e: PointerEvent<HTMLDivElement>) => {
+    if (!draggingRef.current) return;
+    draggingRef.current = false;
     setIsDragging(false);
+    if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+      e.currentTarget.releasePointerCapture(e.pointerId);
+    }
+  };
+
+  const handleWheel = (e: WheelEvent<HTMLDivElement>) => {
+    if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+    e.preventDefault();
+    offsetRef.current += e.deltaX;
+    applyCurrentOffset();
   };
 
   return (
@@ -114,21 +158,36 @@ export function TechStackSection() {
         </ScrollReveal>
       </div>
 
-      {/* Manually scrollable + auto-scrolling horizontal marquee with faded side masks */}
+      {/* GPU-accelerated infinite marquee with seamless manual drag & trackpad swipe */}
       <ScrollReveal variant="fade-up" delay={150}>
         <div
-          ref={scrollerRef}
           onPointerDown={handlePointerDown}
           onPointerMove={handlePointerMove}
           onPointerUp={handlePointerEnd}
           onPointerCancel={handlePointerEnd}
-          className={`sf-marquee-mask relative mt-8 flex w-full gap-4 overflow-x-auto px-4 py-3 select-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${
+          onWheel={handleWheel}
+          className={`sf-marquee-mask relative mt-8 w-full touch-pan-y overflow-hidden py-3 select-none ${
             isDragging ? "cursor-grabbing" : "cursor-grab"
           }`}
         >
-          {loopTiles.map((tile, idx) => (
-            <TechStackCard key={`${tile.id}-${idx}`} tile={tile} />
-          ))}
+          <div ref={trackRef} className="flex w-max will-change-transform">
+            <div
+              ref={firstHalfRef}
+              className="flex shrink-0 items-stretch gap-4 pr-4"
+            >
+              {TECH_STACK_TILES.map((tile) => (
+                <TechStackCard key={`a-${tile.id}`} tile={tile} />
+              ))}
+            </div>
+            <div
+              aria-hidden="true"
+              className="flex shrink-0 items-stretch gap-4 pr-4"
+            >
+              {TECH_STACK_TILES.map((tile) => (
+                <TechStackCard key={`b-${tile.id}`} tile={tile} />
+              ))}
+            </div>
+          </div>
         </div>
       </ScrollReveal>
     </section>
