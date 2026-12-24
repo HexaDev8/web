@@ -395,7 +395,7 @@ export function ContactUsSection() {
         </div>
       </div>
 
-      <CurvedWaveDivider fill="#FFFFFF" className="-mt-px bg-[#0F1C20]" />
+      <CurvedWaveDivider fill="#F4FBF7" className="-mt-px bg-[#0F1C20]" />
     </section>
   );
 }
