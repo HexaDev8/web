@@ -75,7 +75,7 @@ export const OVERVIEW_CHAPTERS: readonly OverviewChapter[] = [
     eyebrow: "ONE UNIFIED TEAM",
     headline: "Your website, mobile app, and shop software — all connected.",
     summary:
-      "Stop wasting time coordinating different freelancers. HexaDev connects your online store, customer mobile app, and Windows counter billing into one smooth system.",
+      "Stop wasting time coordinating different freelancers. HexaDev connects your online store, customer mobile app, and Windows & macOS counter billing into one smooth system.",
     statValue: 60,
     statSuffix: "+",
     statLabel: "Businesses powered by our websites, apps, and custom software",
@@ -103,7 +103,7 @@ export const OVERVIEW_CHAPTERS: readonly OverviewChapter[] = [
       {
         id: "ov-pos",
         tag: "At Your Counter",
-        title: "Windows Billing & POS",
+        title: "Windows & macOS Billing & POS",
         description:
           "Fast checkout, inventory tracking, and receipt printing that works even offline.",
       },

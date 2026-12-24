@@ -4,7 +4,7 @@ const PROCESS_STEPS = [
     tag: "Discovery",
     title: "Share Your Idea",
     description:
-      "Tell us what your business needs — a website, mobile app, Windows software, or branding — in a quick call or brief.",
+      "Tell us what your business needs — a website, mobile app, Windows or macOS software, or branding — in a quick call or brief.",
     highlight: "Free 30-min consultation",
   },
   {

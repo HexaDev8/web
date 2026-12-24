@@ -10,7 +10,7 @@ const NEXT_STEP_CARDS = [
     eyebrow: "Step 01 • Discovery",
     title: "Book a Free Solution Blueprint",
     description:
-      "Walk through your web, mobile, or Windows software requirements directly with a HexaDev architect and receive a clear sprint roadmap.",
+      "Walk through your web, mobile, or Windows & macOS software requirements directly with a HexaDev architect and receive a clear sprint roadmap.",
     ctaLabel: "Request free blueprint",
     href: "#contact",
     icon: "globe",
@@ -327,7 +327,7 @@ export function ContactUsSection() {
                       id="sf-contact-message"
                       rows={3}
                       required
-                      placeholder="Describe your web app, mobile app, Windows tool, or brand goals..."
+                      placeholder="Describe your web app, mobile app, Windows/macOS tool, or brand goals..."
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
                       className="min-h-24 rounded-xl border border-white/15 bg-[#0F1C20] px-4 py-3 text-base text-white placeholder:text-[#758A90]"
