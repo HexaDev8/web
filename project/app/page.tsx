@@ -3,6 +3,9 @@ import { HeroSection } from "@/app/components/sections/HeroSection";
 import { ServiceSection } from "@/app/components/sections/services/ServiceSection";
 import { TechStackSection } from "@/app/components/sections/techstack/TechStackSection";
 import { OverviewSection } from "@/app/components/sections/overview/OverviewSection";
+import { CustomerStoriesSection } from "@/app/components/sections/customers/CustomerStoriesSection";
+import { HowWeWorkSection } from "@/app/components/sections/process/HowWeWorkSection";
+import { ContactUsSection } from "@/app/components/sections/contact/ContactUsSection";
 
 export default function Home() {
   return (
@@ -12,6 +15,9 @@ export default function Home() {
       <ServiceSection />
       <TechStackSection />
       <OverviewSection />
+      <CustomerStoriesSection />
+      <HowWeWorkSection />
+      <ContactUsSection />
     </main>
   );
 }

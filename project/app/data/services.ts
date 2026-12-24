@@ -72,7 +72,7 @@ export const SERVICES: readonly ServiceItem[] = [
       "Easy-to-Use, Business-Friendly Interfaces",
       "Offline Access When Needed",
     ],
-    primaryCta: "Get Windows Software",
+    primaryCta: "Get Desktop Software",
     imageSrc: "/images/service-windows.jpg",
     imageAlt: "Modern reception desk running Windows billing and inventory software",
     floatingMetrics: [
