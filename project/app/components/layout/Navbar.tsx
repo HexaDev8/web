@@ -10,7 +10,7 @@ import {
 const LEFT_LINKS = [
   { label: "Services", href: "#service" },
   { label: "Tech Stack", href: "#tech-stack" },
-  { label: "About Us", href: "#architecture" },
+  { label: "Workflow", href: "#how-we-work" },
 ] as const;
 
 const RIGHT_LINKS = [
