@@ -115,9 +115,8 @@ export function ServiceSection() {
           >
             <span
               aria-hidden="true"
-              className={`size-1.5 rounded-full ${
-                isPaused ? "bg-zinc-400" : "bg-[#00A859]"
-              }`}
+              className={`size-1.5 rounded-full ${isPaused ? "bg-zinc-400" : "bg-[#00A859]"
+                }`}
             />
             <span>{isPaused ? "Resume tour" : "Auto-playing"}</span>
           </button>
@@ -141,9 +140,8 @@ export function ServiceSection() {
             onPointerUp={handlePointerEnd}
             onPointerCancel={handlePointerEnd}
             onPointerLeave={handlePointerEnd}
-            className={`relative mt-5 touch-pan-y select-none overflow-hidden py-3 ${
-              isDragging ? "cursor-grabbing" : "cursor-grab"
-            }`}
+            className={`relative mt-5 touch-pan-y select-none overflow-hidden py-3 ${isDragging ? "cursor-grabbing" : "cursor-grab"
+              }`}
           >
             <div className="relative grid">
               {SERVICES.map((service, idx) => {
@@ -157,10 +155,10 @@ export function ServiceSection() {
                 const dragRatio = Math.min(1, Math.abs(dragOffset) / 180);
                 const dragStyle = isDragging && isActive
                   ? {
-                      transform: `translate3d(${dragOffset}px, 0, 0) scale(${1 - dragRatio * 0.14})`,
-                      opacity: 1 - dragRatio * 0.25,
-                      transition: "none",
-                    }
+                    transform: `translate3d(${dragOffset}px, 0, 0) scale(${1 - dragRatio * 0.14})`,
+                    opacity: 1 - dragRatio * 0.25,
+                    transition: "none",
+                  }
                   : undefined;
 
                 const animationClass = isDragging
@@ -184,13 +182,12 @@ export function ServiceSection() {
                     }
                     role="tabpanel"
                     aria-hidden={!isActive}
-                    className={`col-start-1 row-start-1 grid grid-cols-1 items-center gap-8 rounded-[1.75rem] border border-[#132227]/14 bg-white p-5 shadow-[0_24px_60px_-32px_rgba(19,34,39,0.16)] ring-1 ring-[#132227]/[0.04] sm:p-8 lg:grid-cols-12 lg:gap-10 lg:p-10 ${animationClass} ${
-                      isActive
+                    className={`col-start-1 row-start-1 grid grid-cols-1 items-center gap-8 rounded-[1.75rem] border border-[#132227]/14 bg-white p-5 shadow-[0_24px_60px_-32px_rgba(19,34,39,0.16)] ring-1 ring-[#132227]/[0.04] sm:p-8 lg:grid-cols-12 lg:gap-10 lg:p-10 ${animationClass} ${isActive
                         ? "z-20 opacity-100"
                         : isOutgoing
                           ? "z-10 pointer-events-none"
                           : "z-0 pointer-events-none opacity-0"
-                    }`}
+                      }`}
                     style={{
                       ...dragStyle,
                       willChange: "transform, opacity",
@@ -217,11 +214,10 @@ export function ServiceSection() {
                   type="button"
                   onClick={() => goToIndex(idx)}
                   aria-label={`View ${service.tabLabel}`}
-                  className={`h-2 cursor-pointer rounded-full transition-all duration-300 ${
-                    isSelected
+                  className={`h-2 cursor-pointer rounded-full transition-all duration-300 ${isSelected
                       ? "w-7 bg-[#00A859]"
                       : "w-2 bg-[#132227]/18 hover:bg-[#00A859]/50"
-                  }`}
+                    }`}
                 />
               );
             })}

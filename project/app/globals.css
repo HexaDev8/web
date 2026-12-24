@@ -192,6 +192,16 @@ body {
   }
 }
 
+.sf-mint-section {
+  background: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #f0faf4 24%,
+    #e5f6ed 74%,
+    #ffffff 100%
+  );
+}
+
 .sf-marquee-mask {
   mask-image: linear-gradient(90deg,
       transparent 0%,

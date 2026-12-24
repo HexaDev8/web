@@ -2,6 +2,7 @@ import { ScrollProgressBar } from "@/app/components/components/motion/ScrollProg
 import { HeroSection } from "@/app/components/sections/HeroSection";
 import { ServiceSection } from "@/app/components/sections/services/ServiceSection";
 import { TechStackSection } from "@/app/components/sections/techstack/TechStackSection";
+import { OverviewSection } from "@/app/components/sections/overview/OverviewSection";
 
 export default function Home() {
   return (
@@ -10,6 +11,7 @@ export default function Home() {
       <HeroSection />
       <ServiceSection />
       <TechStackSection />
+      <OverviewSection />
     </main>
   );
 }
