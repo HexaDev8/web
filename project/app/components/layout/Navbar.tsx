@@ -50,7 +50,7 @@ export function Navbar() {
   return (
     <header
       ref={headerRef}
-      className="relative z-50 mx-auto w-full max-w-6xl 2xl:max-w-[86rem]"
+      className="sf-enter-down relative z-50 mx-auto w-full max-w-6xl 2xl:max-w-[86rem]"
     >
       <div className="flex min-h-14 items-center justify-between rounded-full bg-[#0F1B1F] px-4 py-2 text-white shadow-[0_14px_34px_-12px_rgba(15,27,31,0.45)] sm:min-h-15 sm:px-7 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:px-9 2xl:min-h-17 2xl:px-12">
         {/* Desktop Left Links */}

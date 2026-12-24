@@ -1,4 +1,5 @@
 import Image from "next/image";
+import type { CSSProperties } from "react";
 import { Navbar } from "@/app/components/layout/Navbar";
 import {
   CurlyLoopArrowIcon,
@@ -9,18 +10,25 @@ import {
 
 const HERO_IMAGE_SRC = "/images/hero-developer.jpg";
 
+/** Stagger delay helper for the CSS load-entrance animations */
+const enterDelay = (ms: number) =>
+  ({ "--enter-delay": `${ms}ms` }) as CSSProperties;
+
 export function HeroSection() {
   return (
     <div id="top" className="bg-[#132227] pb-3 sm:pb-5 lg:pb-6">
       <section
         aria-labelledby="hero-heading"
-        className="relative flex min-h-[calc(100svh-0.75rem)] flex-col overflow-hidden rounded-b-[2rem] bg-white px-3.5 pt-3.5 text-[#132227] shadow-[0_24px_60px_-20px_rgba(0,0,0,0.45)] sm:min-h-[calc(100svh-1.25rem)] sm:rounded-b-[3.5rem] sm:px-8 sm:pt-6 lg:min-h-[calc(100svh-1.5rem)] lg:rounded-b-[4.5rem] 2xl:px-12 2xl:pt-8"
+        className="sf-hero-recede relative flex min-h-[calc(100svh-0.75rem)] flex-col overflow-hidden rounded-b-[2rem] bg-white px-3.5 pt-3.5 text-[#132227] shadow-[0_24px_60px_-20px_rgba(0,0,0,0.45)] sm:min-h-[calc(100svh-1.25rem)] sm:rounded-b-[3.5rem] sm:px-8 sm:pt-6 lg:min-h-[calc(100svh-1.5rem)] lg:rounded-b-[4.5rem] 2xl:px-12 2xl:pt-8"
       >
         <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col justify-between 2xl:max-w-[92rem]">
           <Navbar />
 
           {/* Hero Headline */}
-          <div className="relative mx-auto mt-6 max-w-4xl px-1 text-center sm:mt-8 lg:my-auto lg:pt-6 2xl:max-w-5xl">
+          <div
+            className="sf-enter-up relative mx-auto mt-6 max-w-4xl px-1 text-center sm:mt-8 lg:my-auto lg:pt-6 2xl:max-w-5xl"
+            style={enterDelay(120)}
+          >
             <SunburstDoodleIcon className="hexadev-spin-slow pointer-events-none absolute -top-5 left-0 hidden size-14 text-[#27D87B] md:block lg:-left-8 lg:size-18 xl:size-20 2xl:-left-14 2xl:size-24" />
 
             <h1
@@ -38,7 +46,9 @@ export function HeroSection() {
           {/* 3-Column Responsive Hero Grid */}
           <div className="mt-6 grid grid-cols-1 items-center gap-6 sm:mt-8 md:grid-cols-2 lg:mt-auto lg:grid-cols-12 lg:items-end lg:pt-4 2xl:gap-10">
             {/* Center Column: Portrait + Concentric Circles + Floating Dual-Pill CTA */}
-            <div className="order-1 relative mx-auto flex w-full max-w-[340px] flex-col items-center justify-end pt-2 sm:max-w-[420px] md:col-span-2 lg:order-2 lg:col-span-4 2xl:max-w-[490px]">
+            <div
+              style={enterDelay(260)}
+              className="sf-enter-zoom order-1 relative mx-auto flex w-full max-w-[340px] flex-col items-center justify-end pt-2 sm:max-w-[420px] md:col-span-2 lg:order-2 lg:col-span-4 2xl:max-w-[490px]">
               <CurlyLoopArrowIcon className="pointer-events-none absolute bottom-14 -left-2 z-20 hidden h-20 w-12 text-[#132227] sm:block lg:-left-7 lg:bottom-16 lg:h-22 lg:w-13 2xl:-left-10 2xl:h-26 2xl:w-16" />
 
               <div
@@ -77,7 +87,9 @@ export function HeroSection() {
             </div>
 
             {/* Left Column: Description & Outline CTA */}
-            <div className="order-2 flex flex-col items-center pb-2 text-center md:items-start md:pb-8 md:text-left lg:order-1 lg:col-span-4 lg:pb-14 xl:pb-16 2xl:pb-22">
+            <div
+              style={enterDelay(420)}
+              className="sf-enter-right order-2 flex flex-col items-center pb-2 text-center md:items-start md:pb-8 md:text-left lg:order-1 lg:col-span-4 lg:pb-14 xl:pb-16 2xl:pb-22">
               <div className="relative max-w-xs 2xl:max-w-sm">
                 <SparkRaysDoodleIcon className="mx-auto mb-1 size-6 -rotate-90 text-[#27D87B] md:mx-0" />
                 <p className="text-sm leading-relaxed text-[#45555A] sm:text-[15px] 2xl:text-base">
@@ -97,7 +109,9 @@ export function HeroSection() {
             </div>
 
             {/* Right Column: 24x7 Care Rating Badge */}
-            <div className="order-3 flex flex-col items-center pb-6 text-center md:items-end md:pb-8 md:text-right lg:col-span-4 lg:pb-20 xl:pb-24 2xl:pb-28">
+            <div
+              style={enterDelay(520)}
+              className="sf-enter-left order-3 flex flex-col items-center pb-6 text-center md:items-end md:pb-8 md:text-right lg:col-span-4 lg:pb-20 xl:pb-24 2xl:pb-28">
               <div
                 className="flex items-center gap-1 text-[#00A859]"
                 aria-label="5 out of 5 star client satisfaction"

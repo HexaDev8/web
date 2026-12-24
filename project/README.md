@@ -30,6 +30,16 @@ Open [http://localhost:3000](http://localhost:3000) (or the port shown in your t
 
 ---
 
+## Scroll Animations & Section Blending
+
+- **`components/components/motion/ScrollReveal.tsx`**: Reusable wrapper that fades/slides its children in when they scroll into view (`variant`: `fade-up`, `fade-down`, `fade-left`, `fade-right`, `zoom-in`; `delay` in ms for staggering). Wrap any new section content with it to keep the whole site animated consistently.
+- **`components/components/motion/ScrollProgressBar.tsx`**: Thin green reading-progress bar fixed at the top of the page (rendered in `app/page.tsx`).
+- **Hero load entrance**: `HeroSection` and `Navbar` use pure-CSS classes (`sf-enter-up`, `sf-enter-zoom`, `sf-enter-left`, `sf-enter-right`, `sf-enter-down`) with a `--enter-delay` stagger, so above-the-fold content animates without waiting for JavaScript.
+- **Hero → Service blend**: The hero card gently shrinks into its dark frame while scrolling (`.sf-hero-recede`, CSS scroll timeline—progressive enhancement). The Service section starts with a dark curved `.sf-blend-band` that continues the hero frame, plus a "What We Do" bridge cue, so both sections flow as one.
+- **Accessibility**: All motion respects `prefers-reduced-motion`, and a `<noscript>` rule in `app/layout.tsx` shows revealed content if JavaScript is disabled.
+
+---
+
 ## Folder Structure & Why It Is Organized This Way
 
 ```text

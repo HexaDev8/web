@@ -30,6 +30,7 @@ body {
   from {
     transform: rotate(0deg);
   }
+
   to {
     transform: rotate(360deg);
   }
@@ -66,9 +67,92 @@ body {
     opacity: 0;
     transform: translateY(10px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+/* Service deck: outgoing card shrinks first, then slides out to the right */
+@keyframes sf-card-exit-right {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  30% {
+    opacity: 0.88;
+    transform: translate3d(0, 0, 0) scale(0.84);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(96%, 0, 0) scale(0.76);
+  }
+}
+
+/* Service deck: incoming card appears small & faint, then grows to 100% */
+@keyframes sf-card-enter-grow {
+  0% {
+    opacity: 0.08;
+    transform: translate3d(-24%, 0, 0) scale(0.74);
+  }
+  35% {
+    opacity: 0.4;
+    transform: translate3d(-10%, 0, 0) scale(0.82);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+/* Service deck: outgoing card shrinks first, then slides out to the left */
+@keyframes sf-card-exit-left {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  30% {
+    opacity: 0.88;
+    transform: translate3d(0, 0, 0) scale(0.84);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-96%, 0, 0) scale(0.76);
+  }
+}
+
+/* Service deck: incoming card appears from right, then grows to 100% */
+@keyframes sf-card-enter-from-right {
+  0% {
+    opacity: 0.08;
+    transform: translate3d(24%, 0, 0) scale(0.74);
+  }
+  35% {
+    opacity: 0.4;
+    transform: translate3d(10%, 0, 0) scale(0.82);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sf-card-exit-right {
+    animation: sf-card-exit-right 640ms cubic-bezier(0.32, 0, 0.2, 1) forwards;
+  }
+
+  .sf-card-exit-left {
+    animation: sf-card-exit-left 640ms cubic-bezier(0.32, 0, 0.2, 1) forwards;
+  }
+
+  .sf-card-enter-grow {
+    animation: sf-card-enter-grow 760ms cubic-bezier(0.22, 1, 0.36, 1) 110ms both;
+  }
+
+  .sf-card-enter-from-right {
+    animation: sf-card-enter-from-right 760ms cubic-bezier(0.22, 1, 0.36, 1) 110ms both;
   }
 }
 
@@ -76,16 +160,19 @@ body {
   from {
     transform: scaleX(0);
   }
+
   to {
     transform: scaleX(1);
   }
 }
 
 @keyframes sf-float {
+
   0%,
   100% {
     transform: translateY(0);
   }
+
   50% {
     transform: translateY(-6px);
   }
@@ -99,19 +186,18 @@ body {
   from {
     transform: translateX(0);
   }
+
   to {
     transform: translateX(-50%);
   }
 }
 
 .sf-marquee-mask {
-  mask-image: linear-gradient(
-    90deg,
-    transparent 0%,
-    #000 8%,
-    #000 92%,
-    transparent 100%
-  );
+  mask-image: linear-gradient(90deg,
+      transparent 0%,
+      #000 8%,
+      #000 92%,
+      transparent 100%);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -124,7 +210,230 @@ body {
   }
 }
 
+/* ==========================================================================
+   Scroll Reveal (used by components/components/motion/ScrollReveal.tsx)
+   ========================================================================== */
+
+[data-reveal] {
+  opacity: 0;
+  transition:
+    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+[data-reveal="fade-up"] {
+  transform: translate3d(0, 36px, 0);
+}
+
+[data-reveal="fade-down"] {
+  transform: translate3d(0, -36px, 0);
+}
+
+[data-reveal="fade-left"] {
+  transform: translate3d(40px, 0, 0);
+}
+
+[data-reveal="fade-right"] {
+  transform: translate3d(-40px, 0, 0);
+}
+
+[data-reveal="zoom-in"] {
+  transform: translate3d(0, 28px, 0) scale(0.96);
+}
+
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ==========================================================================
+   Hero Load Entrance (pure CSS — no JS needed, keeps LCP fast)
+   ========================================================================== */
+
+@keyframes sf-enter-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes sf-enter-down {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -20px, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes sf-enter-left {
+  from {
+    opacity: 0;
+    transform: translate3d(32px, 0, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes sf-enter-right {
+  from {
+    opacity: 0;
+    transform: translate3d(-32px, 0, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes sf-enter-zoom {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0) scale(0.94);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes sf-pulse-dot {
+
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(60, 232, 146, 0.55);
+  }
+
+  50% {
+    box-shadow: 0 0 0 6px rgba(60, 232, 146, 0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+  .sf-enter-up,
+  .sf-enter-down,
+  .sf-enter-left,
+  .sf-enter-right,
+  .sf-enter-zoom {
+    animation-duration: 0.9s;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    animation-fill-mode: both;
+    animation-delay: var(--enter-delay, 0ms);
+  }
+
+  .sf-enter-up {
+    animation-name: sf-enter-up;
+  }
+
+  .sf-enter-down {
+    animation-name: sf-enter-down;
+  }
+
+  .sf-enter-left {
+    animation-name: sf-enter-left;
+  }
+
+  .sf-enter-right {
+    animation-name: sf-enter-right;
+  }
+
+  .sf-enter-zoom {
+    animation-name: sf-enter-zoom;
+  }
+
+  .sf-pulse-dot {
+    animation: sf-pulse-dot 2.2s ease-in-out infinite;
+  }
+}
+
+/* ==========================================================================
+   Scroll-Linked Effects (progressive enhancement, CSS scroll timelines)
+   ========================================================================== */
+
+@keyframes sf-hero-recede {
+  to {
+    transform: scale(0.78) translateY(-2%);
+    opacity: 0.55;
+    border-radius: 3rem;
+  }
+}
+
+@keyframes sf-service-sheet-in {
+  from {
+    transform: translateY(20px) scale(0.985);
+    border-color: rgba(60, 232, 146, 0.14);
+    box-shadow: 0 -10px 30px -20px rgba(0, 168, 89, 0.12);
+  }
+  to {
+    transform: translateY(0) scale(1);
+    border-color: rgba(60, 232, 146, 0.45);
+    box-shadow: 0 -20px 55px -24px rgba(0, 168, 89, 0.3);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+
+    /* Hero card gently shrinks into the dark frame as you scroll past it,
+       flowing visually into the Service section below. */
+    .sf-hero-recede {
+      transform-origin: 50% 100%;
+      animation: sf-hero-recede linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+    }
+
+    /* Service sheet subtly rises and brightens its border as it scrolls in. */
+    .sf-service-sheet {
+      transform-origin: 50% 0%;
+      animation: sf-service-sheet-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 65%;
+    }
+  }
+}
+
+/* ==========================================================================
+   Hero → Service Blend Band
+   Dark brand band that continues the hero's dark frame, then curves away
+   into the Service section's mint gradient.
+   ========================================================================== */
+
+.sf-blend-band {
+  background: #132227;
+  border-bottom-left-radius: 50% 3rem;
+  border-bottom-right-radius: 50% 3rem;
+}
+
+@media (min-width: 1024px) {
+  .sf-blend-band {
+    border-bottom-left-radius: 50% 6rem;
+    border-bottom-right-radius: 50% 6rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
   .sf-marquee-track {
     flex-wrap: wrap;
     width: auto;
