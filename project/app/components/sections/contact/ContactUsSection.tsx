@@ -130,6 +130,10 @@ export function ContactUsSection() {
       setErrorMsg("Please enter a valid email address.");
       return;
     }
+    if (!phone.trim() || !/^\+?[\d\s()-]{7,20}$/.test(phone.trim())) {
+      setErrorMsg("Please enter a valid phone number.");
+      return;
+    }
     if (message.trim().length < 10) {
       setErrorMsg(
         "Please share a brief overview of your project (at least 10 characters)."
@@ -162,7 +166,7 @@ export function ContactUsSection() {
 
       const refNote = data?.refId ? ` (${data.refId})` : "";
       setSummary(
-        `Thank you, ${fullName.trim()}! Your inquiry${refNote} has been sent — our team responds 24×7.`
+        `Thank you, ${fullName.trim()}! Your inquiry${refNote} has been sent — our team will get back to you promptly.`
       );
       setFullName("");
       setEmail("");
@@ -326,11 +330,12 @@ export function ContactUsSection() {
                         htmlFor="sf-contact-phone"
                         className="text-xs font-bold tracking-wide text-[#D7E5E2] uppercase"
                       >
-                        Phone number
+                        Phone number *
                       </label>
                       <input
                         id="sf-contact-phone"
                         type="tel"
+                        required
                         autoComplete="tel"
                         placeholder="+94 70 000 0000"
                         value={phone}

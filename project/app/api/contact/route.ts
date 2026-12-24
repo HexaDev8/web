@@ -49,6 +49,13 @@ export async function POST(request: Request) {
       );
     }
 
+    if (!phone || !/^\+?[\d\s()-]{7,20}$/.test(phone)) {
+      return NextResponse.json(
+        { error: "Please provide a valid phone number." },
+        { status: 400 }
+      );
+    }
+
     if (message.length < 10) {
       return NextResponse.json(
         {
@@ -82,7 +89,7 @@ export async function POST(request: Request) {
     const refId = `HD-${Date.now().toString(36).toUpperCase().slice(-6)}`;
     const safeName = escapeHtml(fullName);
     const safeEmail = escapeHtml(email);
-    const safePhone = escapeHtml(phone || "Not provided");
+    const safePhone = escapeHtml(phone);
     const safeService = escapeHtml(service);
     const safeMessage = escapeHtml(message);
 
@@ -108,11 +115,9 @@ export async function POST(request: Request) {
             </tr>
             <tr style="border-bottom: 1px solid #eef2f1;">
               <td style="padding: 10px 0; color: #546A70; font-size: 14px; font-weight: 600;">Phone</td>
-              <td style="padding: 10px 0; font-size: 15px; color: #132227;">${
-                phone
-                  ? `<a href="tel:${safePhone}" style="color: #008C4A; text-decoration: none;">${safePhone}</a>`
-                  : safePhone
-              }</td>
+              <td style="padding: 10px 0; font-size: 15px; color: #132227;">
+                <a href="tel:${safePhone}" style="color: #008C4A; text-decoration: none;">${safePhone}</a>
+              </td>
             </tr>
             <tr style="border-bottom: 1px solid #eef2f1;">
               <td style="padding: 10px 0; color: #546A70; font-size: 14px; font-weight: 600;">Solution Needed</td>
@@ -133,7 +138,7 @@ New Project Inquiry (${refId})
 
 Name: ${fullName}
 Email: ${email}
-Phone: ${phone || "Not provided"}
+Phone: ${phone}
 Solution Needed: ${service}
 
 Project Brief:
