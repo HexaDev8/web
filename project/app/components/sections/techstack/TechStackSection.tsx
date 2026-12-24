@@ -1,13 +1,85 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState, type PointerEvent } from "react";
 import { TECH_STACK_TILES } from "@/app/data/techstack";
 import { TechStackCard } from "@/app/components/components/techstack/TechStackCard";
 import { ScrollReveal } from "@/app/components/components/motion/ScrollReveal";
 
 export function TechStackSection() {
   const [paused, setPaused] = useState(false);
+  const [isDragging, setIsDragging] = useState(false);
+
+  const scrollerRef = useRef<HTMLDivElement>(null);
+  const dragStartX = useRef(0);
+  const dragStartScrollLeft = useRef(0);
+
   const loopTiles = [...TECH_STACK_TILES, ...TECH_STACK_TILES];
+
+  // Smooth automatic marquee via float accumulator (prevents browser integer scrollLeft truncation)
+  useEffect(() => {
+    if (paused || isDragging) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const el = scrollerRef.current;
+    if (!el) return;
+
+    let rafId = 0;
+    let pos = el.scrollLeft;
+    let lastTime = performance.now();
+
+    const step = (now: number) => {
+      const dt = Math.min(50, now - lastTime);
+      lastTime = now;
+
+      const halfWidth = el.scrollWidth / 2;
+      if (halfWidth > 0) {
+        pos += (dt / 16.67) * 0.85;
+        if (pos >= halfWidth) {
+          pos -= halfWidth;
+        }
+        el.scrollLeft = pos;
+      }
+      rafId = window.requestAnimationFrame(step);
+    };
+
+    rafId = window.requestAnimationFrame(step);
+    return () => window.cancelAnimationFrame(rafId);
+  }, [paused, isDragging]);
+
+  const handlePointerDown = (e: PointerEvent<HTMLDivElement>) => {
+    const el = scrollerRef.current;
+    if (!el) return;
+    setIsDragging(true);
+    dragStartX.current = e.clientX;
+    dragStartScrollLeft.current = el.scrollLeft;
+    el.setPointerCapture(e.pointerId);
+  };
+
+  const handlePointerMove = (e: PointerEvent<HTMLDivElement>) => {
+    if (!isDragging) return;
+    const el = scrollerRef.current;
+    if (!el) return;
+    const halfWidth = el.scrollWidth / 2;
+    const delta = e.clientX - dragStartX.current;
+    let nextScroll = dragStartScrollLeft.current - delta;
+
+    // Wrap seamlessly at both ends so dragging left or right never hits a wall
+    if (halfWidth > 0) {
+      if (nextScroll <= 0) {
+        nextScroll += halfWidth;
+        dragStartScrollLeft.current += halfWidth;
+      } else if (nextScroll >= halfWidth) {
+        nextScroll -= halfWidth;
+        dragStartScrollLeft.current -= halfWidth;
+      }
+    }
+
+    el.scrollLeft = nextScroll;
+  };
+
+  const handlePointerEnd = () => {
+    setIsDragging(false);
+  };
 
   return (
     <section
@@ -42,18 +114,22 @@ export function TechStackSection() {
         </ScrollReveal>
       </div>
 
-      {/* Smooth horizontal marquee with faded side masks */}
+      {/* Manually scrollable + auto-scrolling horizontal marquee with faded side masks */}
       <ScrollReveal variant="fade-up" delay={150}>
-      <div className="sf-marquee-mask relative mt-8 overflow-hidden py-3">
         <div
-          className={`sf-marquee-track flex w-max items-center gap-4 px-4 ${paused ? "is-paused" : ""
-            }`}
+          ref={scrollerRef}
+          onPointerDown={handlePointerDown}
+          onPointerMove={handlePointerMove}
+          onPointerUp={handlePointerEnd}
+          onPointerCancel={handlePointerEnd}
+          className={`sf-marquee-mask relative mt-8 flex w-full gap-4 overflow-x-auto px-4 py-3 select-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${
+            isDragging ? "cursor-grabbing" : "cursor-grab"
+          }`}
         >
           {loopTiles.map((tile, idx) => (
             <TechStackCard key={`${tile.id}-${idx}`} tile={tile} />
           ))}
         </div>
-      </div>
       </ScrollReveal>
     </section>
   );
