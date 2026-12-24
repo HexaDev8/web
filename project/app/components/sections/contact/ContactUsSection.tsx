@@ -98,10 +98,11 @@ function StepCardIcon({ type }: { type: "globe" | "mobile" | "shield" }) {
 export function ContactUsSection() {
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
   const [service, setService] = useState<string>(SERVICES[0]);
   const [message, setMessage] = useState("");
+  const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
-  const [mailtoHref, setMailtoHref] = useState<string | null>(null);
   const [summary, setSummary] = useState<string | null>(null);
 
   useEffect(() => {
@@ -116,9 +117,10 @@ export function ContactUsSection() {
       window.removeEventListener("hexadev:select-service", onSelectService);
   }, []);
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setErrorMsg(null);
+    setSummary(null);
 
     if (fullName.trim().length < 2) {
       setErrorMsg("Please enter your name (at least 2 characters).");
@@ -135,23 +137,46 @@ export function ContactUsSection() {
       return;
     }
 
-    const refId = `HD-${Date.now().toString(36).toUpperCase().slice(-6)}`;
-    const subject = encodeURIComponent(
-      `[HexaDev Inquiry ${refId}] ${service} — ${fullName.trim()}`
-    );
-    const body = encodeURIComponent(
-      `Name: ${fullName.trim()}\nEmail: ${email.trim()}\nService: ${service}\n\nProject Brief:\n${message.trim()}`
-    );
+    setSubmitting(true);
 
-    setSummary(
-      `Thank you, ${fullName.trim()}. Inquiry ${refId} is ready — our team responds 24×7.`
-    );
-    setMailtoHref(
-      `mailto:hexadevsolutions@gmail.com?subject=${subject}&body=${body}`
-    );
-    setFullName("");
-    setEmail("");
-    setMessage("");
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          fullName: fullName.trim(),
+          email: email.trim(),
+          phone: phone.trim(),
+          service,
+          message: message.trim(),
+        }),
+      });
+
+      const data = await res.json().catch(() => null);
+
+      if (!res.ok) {
+        throw new Error(
+          data?.error || "Unable to send your message right now."
+        );
+      }
+
+      const refNote = data?.refId ? ` (${data.refId})` : "";
+      setSummary(
+        `Thank you, ${fullName.trim()}! Your inquiry${refNote} has been sent — our team responds 24×7.`
+      );
+      setFullName("");
+      setEmail("");
+      setPhone("");
+      setMessage("");
+    } catch (err: unknown) {
+      setErrorMsg(
+        err instanceof Error
+          ? err.message
+          : "Something went wrong. Please try again."
+      );
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -295,25 +320,45 @@ export function ContactUsSection() {
                     </div>
                   </div>
 
-                  <div className="flex flex-col gap-1.5">
-                    <label
-                      htmlFor="sf-contact-service"
-                      className="text-xs font-bold tracking-wide text-[#D7E5E2] uppercase"
-                    >
-                      Primary solution needed
-                    </label>
-                    <select
-                      id="sf-contact-service"
-                      value={service}
-                      onChange={(e) => setService(e.target.value)}
-                      className="min-h-12 rounded-xl border border-white/15 bg-[#0F1C20] px-4 py-3 text-base text-white"
-                    >
-                      {SERVICES.map((item) => (
-                        <option key={item} value={item}>
-                          {item}
-                        </option>
-                      ))}
-                    </select>
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <div className="flex flex-col gap-1.5">
+                      <label
+                        htmlFor="sf-contact-phone"
+                        className="text-xs font-bold tracking-wide text-[#D7E5E2] uppercase"
+                      >
+                        Phone number
+                      </label>
+                      <input
+                        id="sf-contact-phone"
+                        type="tel"
+                        autoComplete="tel"
+                        placeholder="+94 70 000 0000"
+                        value={phone}
+                        onChange={(e) => setPhone(e.target.value)}
+                        className="min-h-12 rounded-xl border border-white/15 bg-[#0F1C20] px-4 py-3 text-base text-white placeholder:text-[#758A90]"
+                      />
+                    </div>
+
+                    <div className="flex flex-col gap-1.5">
+                      <label
+                        htmlFor="sf-contact-service"
+                        className="text-xs font-bold tracking-wide text-[#D7E5E2] uppercase"
+                      >
+                        Primary solution needed
+                      </label>
+                      <select
+                        id="sf-contact-service"
+                        value={service}
+                        onChange={(e) => setService(e.target.value)}
+                        className="min-h-12 rounded-xl border border-white/15 bg-[#0F1C20] px-4 py-3 text-base text-white"
+                      >
+                        {SERVICES.map((item) => (
+                          <option key={item} value={item}>
+                            {item}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
                   </div>
 
                   <div className="flex flex-col gap-1.5">
@@ -336,10 +381,13 @@ export function ContactUsSection() {
 
                   <button
                     type="submit"
-                    className="inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-lg bg-[#00A859] px-6 py-3 text-sm font-bold text-white shadow-[0_10px_24px_-8px_rgba(0,168,89,0.55)] transition-all hover:bg-[#008C4A]"
+                    disabled={submitting}
+                    className="inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-lg bg-[#00A859] px-6 py-3 text-sm font-bold text-white shadow-[0_10px_24px_-8px_rgba(0,168,89,0.55)] transition-all hover:bg-[#008C4A] disabled:cursor-not-allowed disabled:opacity-60"
                   >
-                    <span>Submit Project Brief</span>
-                    <span aria-hidden="true">→</span>
+                    <span>
+                      {submitting ? "Sending..." : "Submit Project Brief"}
+                    </span>
+                    {!submitting && <span aria-hidden="true">→</span>}
                   </button>
 
                   <div aria-live="polite" className="min-h-5">
@@ -351,18 +399,12 @@ export function ContactUsSection() {
                         {errorMsg}
                       </p>
                     )}
-                    {summary && mailtoHref && (
+                    {summary && (
                       <div
                         role="status"
-                        className="flex flex-col gap-2.5 rounded-xl border border-[#00A859]/55 bg-[#00A859]/15 p-4 text-sm text-[#E8FFF2]"
+                        className="rounded-xl border border-[#00A859]/55 bg-[#00A859]/15 p-4 text-sm text-[#E8FFF2]"
                       >
                         <p className="font-semibold">{summary}</p>
-                        <a
-                          href={mailtoHref}
-                          className="inline-flex w-fit items-center rounded-lg bg-[#00A859] px-4 py-2 text-xs font-bold text-white hover:bg-[#008C4A]"
-                        >
-                          Launch Pre-Filled Email Client
-                        </a>
                       </div>
                     )}
                   </div>
